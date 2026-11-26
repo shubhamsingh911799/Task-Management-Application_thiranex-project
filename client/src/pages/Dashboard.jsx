@@ -1,11 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { useAuth } from '../context/AuthContext';
 import Button from '../components/Button';
 import Input from '../components/Input';
 // import { io } from 'socket.io-client';
 
 const Dashboard = () => {
-  const { user, logout, token } = useAuth();
   const [tasks, setTasks] = useState([]);
   const [newTaskTitle, setNewTaskTitle] = useState('');
   
@@ -45,9 +43,8 @@ const Dashboard = () => {
     <div className="container mt-4 animate-fade-in">
       <div className="flex justify-between items-center mb-4 glass" style={{ padding: 'var(--space-4)', borderRadius: 'var(--radius-md)' }}>
         <h1 style={{ fontSize: 'var(--font-size-xl)', fontWeight: 'bold' }}>
-          Hello, {user?.username || 'Demo User'} 👋
+          Hello, Demo User 👋
         </h1>
-        <Button onClick={logout} variant="secondary">Logout</Button>
       </div>
 
       <div className="glass" style={{ padding: 'var(--space-6)', borderRadius: 'var(--radius-lg)' }}>
