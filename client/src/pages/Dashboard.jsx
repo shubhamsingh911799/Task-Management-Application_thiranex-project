@@ -43,7 +43,7 @@ const Dashboard = () => {
     <div className="container mt-4 animate-fade-in">
       <div className="flex justify-between items-center mb-4 glass" style={{ padding: 'var(--space-4)', borderRadius: 'var(--radius-md)' }}>
         <h1 style={{ fontSize: 'var(--font-size-xl)', fontWeight: 'bold' }}>
-          Hello, Demo User 👋
+          Hello, Kumar shubham 👋
         </h1>
       </div>
 
