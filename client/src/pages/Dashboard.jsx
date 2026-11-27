@@ -1,9 +1,13 @@
 import React, { useState, useEffect } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import Button from '../components/Button';
 import Input from '../components/Input';
 // import { io } from 'socket.io-client';
 
 const Dashboard = () => {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const username = location.state?.username || 'Kumar shubham';
   const [tasks, setTasks] = useState([]);
   const [newTaskTitle, setNewTaskTitle] = useState('');
   
@@ -43,8 +47,9 @@ const Dashboard = () => {
     <div className="container mt-4 animate-fade-in">
       <div className="flex justify-between items-center mb-4 glass" style={{ padding: 'var(--space-4)', borderRadius: 'var(--radius-md)' }}>
         <h1 style={{ fontSize: 'var(--font-size-xl)', fontWeight: 'bold' }}>
-          Hello, Kumar shubham 👋
+          Hello, {username} 👋
         </h1>
+        <Button onClick={() => navigate('/login')} variant="secondary">Logout</Button>
       </div>
 
       <div className="glass" style={{ padding: 'var(--space-6)', borderRadius: 'var(--radius-lg)' }}>

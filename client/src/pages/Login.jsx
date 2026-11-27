@@ -1,43 +1,16 @@
 import React, { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
+import { useNavigate } from 'react-router-dom';
 import Button from '../components/Button';
 import Input from '../components/Input';
 
 const Login = () => {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
-  const [error, setError] = useState('');
-  const [loading, setLoading] = useState(false);
-  
-  const { login } = useAuth();
   const navigate = useNavigate();
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    setError('');
-    setLoading(true);
-
-    try {
-      const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:3000';
-      const res = await fetch(`${apiUrl}/api/auth/login`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username, password })
-      });
-      
-      const data = await res.json();
-      
-      if (!res.ok) {
-        throw new Error(data.message || 'Login failed');
-      }
-
-      login(data.token, data.user);
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
+    navigate('/', { state: { username: username.trim() } });
   };
 
   return (
@@ -48,12 +21,6 @@ const Login = () => {
           <p className="text-muted">Sign in to manage your tasks</p>
         </div>
         
-        {error && (
-          <div className="mb-4" style={{ padding: 'var(--space-3)', backgroundColor: 'var(--color-danger)', color: 'white', borderRadius: 'var(--radius-md)', fontSize: 'var(--font-size-sm)' }}>
-            {error}
-          </div>
-        )}
-
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
           <Input 
             label="Username"
@@ -73,13 +40,13 @@ const Login = () => {
             placeholder="Enter your password"
           />
           
-          <Button type="submit" disabled={loading} style={{ marginTop: 'var(--space-2)' }}>
-            {loading ? 'Signing in...' : 'Sign In'}
+          <Button type="submit" style={{ marginTop: 'var(--space-2)' }}>
+            Sign In
           </Button>
         </form>
 
-        <div className="text-center mt-4 text-sm" style={{ marginTop: 'var(--space-6)' }}>
-          Don't have an account? <Link to="/register" style={{ color: 'var(--color-primary)', fontWeight: '500' }}>Sign up</Link>
+        <div className="text-center text-sm" style={{ marginTop: 'var(--space-6)', color: 'var(--color-text-muted)' }}>
+          Demo login only. Your username and password are not saved.
         </div>
       </div>
     </div>
