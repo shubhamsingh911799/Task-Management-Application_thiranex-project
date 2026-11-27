@@ -49,7 +49,7 @@ const Dashboard = () => {
         <h1 style={{ fontSize: 'var(--font-size-xl)', fontWeight: 'bold' }}>
           Hello, {username} 👋
         </h1>
-        <Button onClick={() => navigate('/login')} variant="secondary">Logout</Button>
+        <Button onClick={() => navigate('/login', { replace: true })} variant="secondary">Logout</Button>
       </div>
 
       <div className="glass" style={{ padding: 'var(--space-6)', borderRadius: 'var(--radius-lg)' }}>

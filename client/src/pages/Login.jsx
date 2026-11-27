@@ -10,7 +10,7 @@ const Login = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    navigate('/', { state: { username: username.trim() } });
+    navigate('/dashboard', { state: { username: username.trim() } });
   };
 
   return (
